@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <div class="admin-head"><h1>مدیریت کافه</h1><form action="{{ url_for('admin_logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="outline-button">خروج</button></form></div>
+  <h2>سفارش‌ها</h2>
+  <div class="admin-table-wrap"><table><thead><tr><th>شماره</th><th>مشتری</th><th>تلفن</th><th>مجموع</th><th>وضعیت</th></tr></thead><tbody>
+  {% for order in orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer_name }}</td><td dir="ltr">{{ order.phone }}</td><td>{{ order.total_afn }} AFN</td><td><form method="post" action="{{ url_for('update_order_status', order_id=order.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status" onchange="this.form.submit()"><option value="pending" {% if order.status == 'pending' %}selected{% endif %}>pending</option><option value="confirmed" {% if order.status == 'confirmed' %}selected{% endif %}>confirmed</option><option value="completed" {% if order.status == 'completed' %}selected{% endif %}>completed</option><option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>cancelled</option></select></form></td></tr>{% else %}<tr><td colspan="5">هنوز سفارشی ثبت نشده است.</td></tr>{% endfor %}
+  </tbody></table></div>
+
+  <h2>رزروها</h2>
+  <div class="admin-table-wrap"><table><thead><tr><th>نام</th><th>تلفن</th><th>نفرات</th><th>تاریخ و ساعت</th><th>وضعیت</th></tr></thead><tbody>
+  {% for item in reservations %}<tr><td>{{ item.customer_name }}</td><td dir="ltr">{{ item.phone }}</td><td>{{ item.guests }}</td><td>{{ item.reservation_date }} {{ item.reservation_time }}</td><td><form method="post" action="{{ url_for('update_reservation_status', reservation_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status" onchange="this.form.submit()"><option value="pending" {% if item.status == 'pending' %}selected{% endif %}>pending</option><option value="confirmed" {% if item.status == 'confirmed' %}selected{% endif %}>confirmed</option><option value="cancelled" {% if item.status == 'cancelled' %}selected{% endif %}>cancelled</option></select></form></td></tr>{% else %}<tr><td colspan="5">هنوز رزروی ثبت نشده است.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.home }} — Cafe Sepidar{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <p class="eyebrow">{{ 'خانهٔ طعم‌های تازه' if lang == 'fa' else 'A house of fresh flavor' }}</p>
+    <h1>{{ t.hero_title }}</h1>
+    <p>{{ t.hero_text }}</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('menu') }}">{{ t.view_menu }}</a>
+      <a class="button ghost" href="{{ url_for('reservation') }}">{{ t.reserve }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><p class="eyebrow dark">{{ 'انتخاب‌های مورد علاقه' if lang == 'fa' else 'Guest favorites' }}</p><h2>{{ t.popular }}</h2></div>
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card reveal">
+        <div class="product-image" style="background-image:url('{{ product.image_url }}')"></div>
+        <div class="product-info">
+          <div><h3>{{ product.name_fa if lang == 'fa' else product.name_en }}</h3><p>{{ product.description_fa if lang == 'fa' else product.description_en }}</p></div>
+          <div class="product-bottom"><strong>{{ product.price_afn }} {{ t.afn }}</strong>
+            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="add-button">{{ t.add }} +</button></form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-image"></div>
+  <div class="story-copy reveal">
+    <p class="eyebrow dark">{{ 'داستان ما' if lang == 'fa' else 'Our story' }}</p>
+    <h2>{{ 'قهوه‌ای آرام، همان‌طور که باید باشد' if lang == 'fa' else 'Coffee, the way it should feel' }}</h2>
+    <p>{{ 'با دانه‌های تازه، تهیهٔ دقیق و فضایی آرام، هر ملاقات را به یک لحظهٔ یادماندنی تبدیل می‌کنیم.' if lang == 'fa' else 'With fresh beans, careful preparation and a calm setting, we turn every visit into a memorable moment.' }}</p>
+  </div>
+</section>
+{% endblock %}
