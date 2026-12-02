@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.checkout }}{% endblock %}
+{% block content %}
+<section class="page-hero compact"><h1>{{ t.checkout }}</h1></section>
+<section class="form-layout">
+  {% if items %}
+  <form class="form-card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>{{ t.name }} *<input name="name" required minlength="2"></label>
+    <label>{{ t.phone }} *<input name="phone" required minlength="7" inputmode="tel"></label>
+    <label>{{ t.address }} *<textarea name="address" required minlength="5" rows="3"></textarea></label>
+    <label>{{ t.note }}<textarea name="note" rows="3"></textarea></label>
+    <button class="button primary full">{{ t.submit_order }}</button>
+  </form>
+  <aside class="summary-card"><p>{{ 'مجموع سفارش' if lang == 'fa' else 'Order total' }}</p><h2>{{ total }} {{ t.afn }}</h2><small>{{ 'پرداخت در زمان تحویل؛ درگاه پرداخت در این نسخه فعال نیست.' if lang == 'fa' else 'Payment on delivery; no payment gateway is enabled.' }}</small></aside>
+  {% else %}<p class="empty-state">{{ t.empty_cart }}</p>{% endif %}
+</section>
+{% endblock %}
