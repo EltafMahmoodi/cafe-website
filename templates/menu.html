@@ -1,21 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}{{ t.menu }} — Cafe Sepidar{% endblock %}
 {% block content %}
-<section class="page-hero"><p class="eyebrow">{{ 'طعم‌های تازه روزانه' if lang == 'fa' else 'Fresh tastes daily' }}</p><h1>{{ t.menu }}</h1></section>
-<section class="section">
-  <div class="category-tabs">
-    <a href="{{ url_for('menu') }}">{{ 'همه' if lang == 'fa' else 'All' }}</a>
-    {% for category in categories %}<a href="{{ url_for('menu', category=category.slug) }}">{{ category.name_fa if lang == 'fa' else category.name_en }}</a>{% endfor %}
-  </div>
-  {% if products %}
-  <div class="product-grid">
-    {% for product in products %}
-    <article class="product-card">
-      <div class="product-image" style="background-image:url('{{ product.image_url }}')"></div>
-      <div class="product-info"><div><h3>{{ product.name_fa if lang == 'fa' else product.name_en }}</h3><p>{{ product.description_fa if lang == 'fa' else product.description_en }}</p></div>
-      <div class="product-bottom"><strong>{{ product.price_afn }} {{ t.afn }}</strong><form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="add-button">{{ t.add }} +</button></form></div></div>
-    </article>{% endfor %}
-  </div>
-  {% else %}<p class="empty-state">{{ 'محصولی در این دسته ثبت نشده است.' if lang == 'fa' else 'No products are in this category.' }}</p>{% endif %}
+<section class="page-hero premium-page-hero"><div class="page-hero-inner"><p class="eyebrow">{{ 'تازه، خوش‌طعم، برای شما' if lang == 'fa' else 'FRESH, THOUGHTFUL, YOURS' }}</p><h1>{{ 'منوی سپیدار' if lang == 'fa' else 'The menu' }}</h1><p>{{ 'چیزهایی که دوست داریم درست کنیم؛ از قهوهٔ روزانه تا یک شیرینی کوچک.' if lang == 'fa' else 'Things we love making, from your everyday coffee to a little something sweet.' }}</p></div></section>
+<section class="section premium-section menu-section">
+  <div class="category-tabs premium-tabs"><a class="{% if not request.args.get('category') %}active{% endif %}" href="{{ url_for('menu') }}">{{ 'همهٔ خوشمزه‌ها' if lang == 'fa' else 'Everything' }}</a>{% for category in categories %}<a class="{% if request.args.get('category') == category.slug %}active{% endif %}" href="{{ url_for('menu', category=category.slug) }}">{{ category.name_fa if lang == 'fa' else category.name_en }}</a>{% endfor %}</div>
+  {% if products %}<div class="product-grid premium-grid">{% for product in products %}<article class="product-card reveal"><div class="product-image" style="background-image:url('{{ product.image_url }}')" role="img" aria-label="{{ product.name_fa if lang == 'fa' else product.name_en }}"></div><div class="product-info"><div><h3>{{ product.name_fa if lang == 'fa' else product.name_en }}</h3><p>{{ product.description_fa if lang == 'fa' else product.description_en }}</p></div><div class="product-bottom"><strong>{{ product.price_afn }} <small>{{ t.afn }}</small></strong><form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="add-button" type="submit"><span>+</span> {{ t.add }}</button></form></div></div></article>{% endfor %}</div>{% else %}<p class="empty-state">{{ 'در این دسته هنوز چیزی ثبت نشده است.' if lang == 'fa' else 'Nothing in this collection just yet.' }}</p>{% endif %}
 </section>
 {% endblock %}

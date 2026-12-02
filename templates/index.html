@@ -1,42 +1,44 @@
 {% extends 'base.html' %}
 {% block title %}{{ t.home }} — Cafe Sepidar{% endblock %}
 {% block content %}
-<section class="hero">
-  <div class="hero-overlay"></div>
+<section class="premium-hero">
+  <div class="hero-image" role="img" aria-label="{{ 'قهوهٔ تازه در فضای گرم کافه' if lang == 'fa' else 'Freshly brewed coffee in a warm cafe' }}"></div>
+  <div class="hero-shade"></div>
   <div class="hero-content reveal">
-    <p class="eyebrow">{{ 'خانهٔ طعم‌های تازه' if lang == 'fa' else 'A house of fresh flavor' }}</p>
-    <h1>{{ t.hero_title }}</h1>
-    <p>{{ t.hero_text }}</p>
-    <div class="hero-actions">
-      <a class="button primary" href="{{ url_for('menu') }}">{{ t.view_menu }}</a>
-      <a class="button ghost" href="{{ url_for('reservation') }}">{{ t.reserve }}</a>
-    </div>
+    <span class="hero-kicker"><i></i>{{ 'کافه سپیدار · کابل' if lang == 'fa' else 'CAFE SEPIDAR · KABUL' }}</span>
+    <p class="hero-overline">{{ 'مکثی برای خودتان' if lang == 'fa' else 'A LITTLE MOMENT, JUST FOR YOU' }}</p>
+    <h1>{{ 'هر فنجان،\nآغاز یک حالِ خوب' if lang == 'fa' else 'Make room\nfor a good moment.' }}</h1>
+    <p class="hero-description">{{ 'از نخستین عطر قهوه تا آخرین جرعه، اینجا برای آرام‌تر بودن و باهم‌بودن ساخته شده است.' if lang == 'fa' else 'From the first aroma to the last sip, this is a place to slow down and be together.' }}</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('menu') }}">{{ 'دیدن منوی کافه' if lang == 'fa' else 'Explore the menu' }} <span aria-hidden="true">↗</span></a><a class="hero-text-link" href="{{ url_for('reservation') }}">{{ 'برای خودتان میز بگیرید' if lang == 'fa' else 'Save yourself a seat' }} <span aria-hidden="true">→</span></a></div>
   </div>
+  <div class="hero-caption"><span>01 — {{ 'قهوهٔ تازه' if lang == 'fa' else 'FRESHLY BREWED' }}</span><span>{{ 'آرامش در جزئیات است' if lang == 'fa' else 'THE ART OF SLOWING DOWN' }}</span></div>
+  <a class="hero-scroll" href="#favorites"><span></span>{{ 'کمی پایین‌تر' if lang == 'fa' else 'SCROLL TO DISCOVER' }}</a>
 </section>
 
-<section class="section">
-  <div class="section-heading"><p class="eyebrow dark">{{ 'انتخاب‌های مورد علاقه' if lang == 'fa' else 'Guest favorites' }}</p><h2>{{ t.popular }}</h2></div>
-  <div class="product-grid">
+<section class="welcome-strip" aria-label="{{ 'ویژگی‌های کافه' if lang == 'fa' else 'Cafe highlights' }}">
+  <div><span class="strip-number">01</span><p>{{ 'دانه‌های تازه‌برشت' if lang == 'fa' else 'Freshly roasted beans' }}</p></div>
+  <div><span class="strip-number">02</span><p>{{ 'خوراکی‌های دست‌ساز' if lang == 'fa' else 'Made by hand, daily' }}</p></div>
+  <div><span class="strip-number">03</span><p>{{ 'جایی برای ماندن' if lang == 'fa' else 'A place to linger' }}</p></div>
+</section>
+
+<section class="section premium-section" id="favorites">
+  <div class="section-heading premium-heading"><div><p class="eyebrow dark">{{ 'با عشق آماده شده' if lang == 'fa' else 'MADE WITH A LITTLE MORE CARE' }}</p><h2>{{ 'محبوب‌های سپیدار' if lang == 'fa' else 'A few favorites' }}</h2></div><a class="section-link" href="{{ url_for('menu') }}">{{ 'همهٔ منو' if lang == 'fa' else 'View the full menu' }} <span aria-hidden="true">↗</span></a></div>
+  <div class="product-grid premium-grid">
     {% for product in products %}
       <article class="product-card reveal">
-        <div class="product-image" style="background-image:url('{{ product.image_url }}')"></div>
-        <div class="product-info">
-          <div><h3>{{ product.name_fa if lang == 'fa' else product.name_en }}</h3><p>{{ product.description_fa if lang == 'fa' else product.description_en }}</p></div>
-          <div class="product-bottom"><strong>{{ product.price_afn }} {{ t.afn }}</strong>
-            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="add-button">{{ t.add }} +</button></form>
-          </div>
+        <a class="product-image" href="{{ url_for('menu') }}" style="background-image:url('{{ product.image_url }}')" aria-label="{{ product.name_fa if lang == 'fa' else product.name_en }}"></a>
+        <div class="product-info"><div><h3>{{ product.name_fa if lang == 'fa' else product.name_en }}</h3><p>{{ product.description_fa if lang == 'fa' else product.description_en }}</p></div>
+          <div class="product-bottom"><strong>{{ product.price_afn }} <small>{{ t.afn }}</small></strong><form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="add-button" type="submit" aria-label="{{ t.add }} {{ product.name_fa if lang == 'fa' else product.name_en }}"><span>+</span> {{ t.add }}</button></form></div>
         </div>
       </article>
-    {% endfor %}
+    {% else %}<p class="empty-state">{{ 'به‌زودی منوی تازهٔ ما را ببینید.' if lang == 'fa' else 'Our fresh menu is coming soon.' }}</p>{% endfor %}
   </div>
 </section>
 
-<section class="story">
-  <div class="story-image"></div>
-  <div class="story-copy reveal">
-    <p class="eyebrow dark">{{ 'داستان ما' if lang == 'fa' else 'Our story' }}</p>
-    <h2>{{ 'قهوه‌ای آرام، همان‌طور که باید باشد' if lang == 'fa' else 'Coffee, the way it should feel' }}</h2>
-    <p>{{ 'با دانه‌های تازه، تهیهٔ دقیق و فضایی آرام، هر ملاقات را به یک لحظهٔ یادماندنی تبدیل می‌کنیم.' if lang == 'fa' else 'With fresh beans, careful preparation and a calm setting, we turn every visit into a memorable moment.' }}</p>
-  </div>
+<section class="story premium-story">
+  <div class="story-image" role="img" aria-label="{{ 'جزئیات فضای کافه' if lang == 'fa' else 'A detail from our cafe' }}"></div>
+  <div class="story-copy reveal"><p class="eyebrow dark">{{ 'داستان ما' if lang == 'fa' else 'A NOTE FROM US' }}</p><h2>{{ 'قهوه‌ای آرام؛\nهمان‌طور که باید باشد' if lang == 'fa' else 'Coffee, the way\nit should feel.' }}</h2><p>{{ 'با دانه‌های تازه، تهیهٔ دقیق و فضایی آرام، هر ملاقات را به لحظه‌ای برای به‌یادماندن تبدیل می‌کنیم.' if lang == 'fa' else 'Thoughtfully sourced beans, a careful hand, and a welcoming room. The little things make a visit worth remembering.' }}</p><a class="section-link" href="{{ url_for('reservation') }}">{{ 'بیایید دیداری تازه کنیم' if lang == 'fa' else 'Come spend a little time' }} <span aria-hidden="true">↗</span></a></div>
 </section>
+
+<section class="visit-banner"><div><p class="eyebrow">{{ 'میز شما آماده است' if lang == 'fa' else 'YOUR TABLE IS WAITING' }}</p><h2>{{ 'یک فنجان خوب،\nبهانهٔ خوبی‌ست.' if lang == 'fa' else 'There is always\ntime for a good cup.' }}</h2></div><a class="button light-button" href="{{ url_for('reservation') }}">{{ t.reserve }} <span aria-hidden="true">↗</span></a></section>
 {% endblock %}

@@ -3,42 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b1714">
+  <meta name="theme-color" content="#16241e">
+  <meta name="description" content="{{ 'کافه سپیدار؛ قهوهٔ تازه، خوراکی‌های دست‌ساز و لحظه‌هایی برای ماندن.' if lang == 'fa' else 'Cafe Sepidar — carefully brewed coffee, handmade favorites, and moments worth lingering over.' }}">
   <title>{% block title %}Cafe Sepidar{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght...&family=DM+Sans:wght...&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">{{ 'رفتن به محتوای اصلی' if lang == 'fa' else 'Skip to main content' }}</a>
   <header class="site-header">
-    <a class="brand" href="{{ url_for('index') }}"><span>S</span><strong>{{ 'کافه سپیدار' if lang == 'fa' else 'Cafe Sepidar' }}</strong></a>
-    <nav class="main-nav" id="mainNav">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="{{ 'صفحهٔ اصلی کافه سپیدار' if lang == 'fa' else 'Cafe Sepidar home' }}">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-wordmark"><strong>{{ 'کافه سپیدار' if lang == 'fa' else 'CAFE SEPIDAR' }}</strong><small>{{ 'قهوه، با حوصله' if lang == 'fa' else 'COFFEE, WITH CARE' }}</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="{{ 'ناوبری اصلی' if lang == 'fa' else 'Main navigation' }}">
       <a href="{{ url_for('index') }}">{{ t.home }}</a>
       <a href="{{ url_for('menu') }}">{{ t.menu }}</a>
       <a href="{{ url_for('reservation') }}">{{ t.reserve }}</a>
     </nav>
     <div class="header-actions">
-      <a class="language-switch" href="{{ url_for('set_language', language='en' if lang == 'fa' else 'fa') }}">{{ 'English' if lang == 'fa' else 'دری' }}</a>
-      <a class="cart-button" href="{{ url_for('cart') }}" aria-label="{{ t.cart }}">◯ <span>{{ cart_count }}</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <a class="language-switch" href="{{ url_for('set_language', language='en' if lang == 'fa' else 'fa') }}">{{ 'EN' if lang == 'fa' else 'دری' }}</a>
+      <a class="cart-button" href="{{ url_for('cart') }}" aria-label="{{ t.cart }}">{{ 'سبد' if lang == 'fa' else 'Bag' }} <span>{{ cart_count }}</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="{{ 'بازکردن منو' if lang == 'fa' else 'Open menu' }}" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
     </div>
   </header>
 
   {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      <div class="flash-wrap">
-        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
-      </div>
-    {% endif %}
+    {% if messages %}<div class="flash-wrap" role="status" aria-live="polite">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
   {% endwith %}
 
-  <main>{% block content %}{% endblock %}</main>
+  <main id="main-content">{% block content %}{% endblock %}</main>
 
   <footer class="footer">
-    <strong>{{ 'کافه سپیدار' if lang == 'fa' else 'Cafe Sepidar' }}</strong>
-    <p>{{ 'کابل، منطقهٔ نمونه' if lang == 'fa' else 'Kabul, Sample District' }}</p>
-    <p>{{ 'ساعات کاری: ۸ تا ۲۲' if lang == 'fa' else 'Open daily: 8:00—22:00' }}</p>
+    <div class="footer-main">
+      <a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-wordmark"><strong>{{ 'کافه سپیدار' if lang == 'fa' else 'CAFE SEPIDAR' }}</strong><small>{{ 'قهوه، با حوصله' if lang == 'fa' else 'COFFEE, WITH CARE' }}</small></span></a>
+      <p>{{ 'قهوهٔ خوب، گفت‌وگوی خوب، و جایی برای نفس تازه‌کردن.' if lang == 'fa' else 'Good coffee, good company, and room to take a breath.' }}</p>
+      <div class="footer-details"><span>{{ 'کابل، منطقهٔ نمونه' if lang == 'fa' else 'Kabul, Sample District' }}</span><span>{{ 'هر روز، ۸ صبح تا ۱۰ شب' if lang == 'fa' else 'Daily, 8 am – 10 pm' }}</span></div>
+    </div>
+    <div class="footer-bottom"><span>© {{ 'کافه سپیدار' if lang == 'fa' else 'Cafe Sepidar' }}</span><a href="{{ url_for('menu') }}">{{ t.menu }} <span aria-hidden="true">↗</span></a></div>
   </footer>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

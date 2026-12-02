@@ -1,22 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}{{ t.reserve }} — Cafe Sepidar{% endblock %}
 {% block content %}
-<section class="page-hero">
-  <p class="eyebrow">{{ 'یک میز برای لحظهٔ خودتان' if lang == 'fa' else 'A table for your moment' }}</p>
-  <h1>{{ t.reserve }}</h1>
-</section>
-<section class="form-layout single">
-  <form class="form-card" method="post" action="{{ url_for('reservation') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div class="form-grid">
-      <label>{{ t.name }} *<input name="name" required minlength="2" autocomplete="name"></label>
-      <label>{{ t.phone }} *<input name="phone" required minlength="7" inputmode="tel" autocomplete="tel"></label>
-      <label>{{ t.guests }} *<input name="guests" type="number" min="1" max="20" required></label>
-      <label>{{ t.date }} *<input name="date" type="date" required></label>
-      <label>{{ t.time }} *<input name="time" type="time" required></label>
-      <label>{{ t.note }}<textarea name="note" rows="3"></textarea></label>
-    </div>
-    <button class="button primary full" type="submit">{{ t.submit_reservation }}</button>
-  </form>
+<section class="page-hero premium-page-hero reservation-hero"><div class="page-hero-inner"><p class="eyebrow">{{ 'برای لحظه‌های خوب' if lang == 'fa' else 'FOR THE MOMENTS THAT MATTER' }}</p><h1>{{ 'میزتان را\nرزرو کنید' if lang == 'fa' else 'Make it\na date.' }}</h1><p>{{ 'برای دیداری آرام، دورهمی دوستانه یا فقط یک قهوهٔ خوب؛ درخواست رزروتان را بفرستید.' if lang == 'fa' else 'A slow catch-up, a table with friends, or simply a very good coffee. Send us a reservation request.' }}</p></div></section>
+<section class="reservation-layout premium-section">
+  <aside class="reservation-note"><p class="eyebrow dark">{{ 'پیش از آمدن' if lang == 'fa' else 'A LITTLE NOTE' }}</p><h2>{{ 'در انتظار دیدارتان هستیم.' if lang == 'fa' else 'We look forward to seeing you.' }}</h2><p>{{ 'ثبت فرم، درخواست شما را برای ما می‌فرستد. همکاران کافه برای تأیید نهایی ظرفیت با شما تماس می‌گیرند.' if lang == 'fa' else 'Submitting this form sends us your request. Our team will contact you to confirm availability.' }}</p><div class="reservation-hours"><span>{{ 'ساعات کاری' if lang == 'fa' else 'OPEN DAILY' }}</span><strong>{{ '۸ صبح — ۱۰ شب' if lang == 'fa' else '8 AM — 10 PM' }}</strong></div></aside>
+  <form class="form-card premium-form" method="post" action="{{ url_for('reservation') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-heading"><span>01 / 02</span><h2>{{ 'جزئیات دیدار' if lang == 'fa' else 'The details' }}</h2><p>{{ 'چند مورد کوتاه تا میزتان را برایتان آماده کنیم.' if lang == 'fa' else 'A few quick details so we can get ready for you.' }}</p></div><div class="form-grid"><label>{{ t.name }} *<input name="name" required minlength="2" autocomplete="name" placeholder="{{ 'نام‌تان را بنویسید' if lang == 'fa' else 'Your name' }}"></label><label>{{ t.phone }} *<input name="phone" required minlength="7" inputmode="tel" autocomplete="tel" placeholder="{{ 'شمارهٔ تماس' if lang == 'fa' else 'Phone number' }}"></label><label>{{ t.guests }} *<input name="guests" type="number" min="1" max="20" required placeholder="2"></label><label>{{ t.date }} *<input name="date" type="date" required></label><label>{{ t.time }} *<input name="time" type="time" required></label><label>{{ t.note }}<textarea name="note" rows="3" placeholder="{{ 'در صورت نیاز، یادداشتی برای ما بنویسید' if lang == 'fa' else 'Anything we should know?' }}"></textarea></label></div><button class="button primary full" type="submit">{{ t.submit_reservation }} <span aria-hidden="true">↗</span></button><small class="form-footnote">{{ 'درخواست شما پس از تأیید کافه نهایی می‌شود.' if lang == 'fa' else 'Your reservation is final once confirmed by our team.' }}</small></form>
 </section>
 {% endblock %}
