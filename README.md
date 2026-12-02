@@ -1,52 +1,51 @@
 # Cafe Website
 
-A bilingual (Persian/Dari and English), responsive cafe website built with Python and Flask.
+A bilingual (Dari/Persian and English), responsive cafe website built with Python and Flask.
 
-## Features
+## Local testing on Windows (SQLite; no Docker required)
 
-- Responsive luxury brown, cream and gold interface
-- Persian/Dari (RTL) and English interface
-- Category menu and sample products
-- Session-based shopping cart
-- Order submission and reservation requests
-- PostgreSQL support via SQLAlchemy
-- CSRF protection and login-protected admin dashboard
-- Docker Compose for local PostgreSQL
-
-## Local setup
-
-```bash
+```powershell
 python -m venv .venv
-source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-cp .env.example .env
+Copy-Item .env.example .env
 ```
 
-Start PostgreSQL:
+Edit `.env` and set a random `SECRET_KEY` (at least 32 characters). Set `DATABASE_URL=sqlite:///cafe.db` and `COOKIE_SECURE=false` for local HTTP testing. Then run:
 
-```bash
-docker compose up -d
-```
-
-Export variables and initialize the database:
-
-```bash
-export DATABASE_URL=postgresql://cafe:cafe_password@localhost:5432/cafe
-export SECRET_KEY='replace-with-a-random-secret'
-export ADMIN_PASSWORD='replace-with-a-strong-password'
+```powershell
 flask --app app init-db
 flask --app app seed
-flask --app app run --debug
+flask --app app create-admin
+flask --app app run
 ```
 
-Open `http://localhost:5000`. The admin page is `/admin/login`.
+`create-admin` asks for the username and password interactively; the password is not stored in `.env`. Use at least 12 characters. Visit `http://127.0.0.1:5000`; admin login is `/admin/login`.
 
-SQLite is used only when `DATABASE_URL` is omitted, so PostgreSQL can be used in production by setting the environment variable.
+To change an existing admin password, run `flask --app app set-admin-password` and follow the prompts. Existing local admin accounts are not automatically changed by updating environment variables.
 
-## Production notes
+## PostgreSQL for local development
 
-- Set a strong `SECRET_KEY` and `ADMIN_PASSWORD`.
-- Set `COOKIE_SECURE=true` when serving over HTTPS.
-- Use Gunicorn behind a TLS-enabled reverse proxy.
-- Payment, SMS and delivery-provider integrations are not implemented.
-- Product prices and cafe details are sample data and must be replaced before launch.
+Docker is optional for SQLite testing. If using Docker Compose, it is for local development only. Set a `DATABASE_URL` matching the PostgreSQL credentials actually configured on your machine, for example:
+
+```text
+postgresql+psycopg://cafe:YOUR_LOCAL_DB_PASSWORD@localhost:5432/cafe
+```
+
+Then run `flask --app app init-db` and `flask --app app seed`.
+
+## Production deployment checklist
+
+- Configure `APP_ENV=production`.
+- Inject `SECRET_KEY` (at least 32 random characters) and `DATABASE_URL` via the hosting provider's secret environment settings, not GitHub or a committed file.
+- `DATABASE_URL` must use PostgreSQL. Set `COOKIE_SECURE=true` and serve only over HTTPS. The app refuses to start in production if these requirements are not met.
+- Run with a production WSGI server such as `gunicorn app:app`; do not enable Flask debug mode.
+- Run database setup/migrations as a deployment step, then create the admin with `flask --app app create-admin` using a secure terminal or a protected one-off console. Rotate passwords with `flask --app app set-admin-password`.
+- Use a managed PostgreSQL backup plan, restrict database network access, and configure hosting-platform logs/alerts.
+- Add reverse-proxy rate limiting for `/admin/login`; the app currently does not implement login throttling or MFA. Arrange a security review before handling real customer data.
+- Cafe details and prices in seed data are placeholders.
+
+## Not implemented
+
+- Online payments, SMS notifications, and delivery-provider integrations are not implemented.
+- Reservation submissions are requests only. There is no live table inventory/capacity check or automatic confirmation; staff must verify and confirm availability.
