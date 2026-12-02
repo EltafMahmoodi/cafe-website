@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.reserve }} — Cafe Sepidar{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">{{ 'یک میز برای لحظهٔ خودتان' if lang == 'fa' else 'A table for your moment' }}</p>
+  <h1>{{ t.reserve }}</h1>
+</section>
+<section class="form-layout single">
+  <form class="form-card" method="post" action="{{ url_for('reservation') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>{{ t.name }} *<input name="name" required minlength="2" autocomplete="name"></label>
+      <label>{{ t.phone }} *<input name="phone" required minlength="7" inputmode="tel" autocomplete="tel"></label>
+      <label>{{ t.guests }} *<input name="guests" type="number" min="1" max="20" required></label>
+      <label>{{ t.date }} *<input name="date" type="date" required></label>
+      <label>{{ t.time }} *<input name="time" type="time" required></label>
+      <label>{{ t.note }}<textarea name="note" rows="3"></textarea></label>
+    </div>
+    <button class="button primary full" type="submit">{{ t.submit_reservation }}</button>
+  </form>
+</section>
+{% endblock %}
